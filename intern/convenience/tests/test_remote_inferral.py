@@ -60,3 +60,7 @@ class TestRemoteInferral(unittest.TestCase):
         excerpt_zyx = data_zyx[40:50, 40:50, 40:50]
 
         self.assertTrue(np.array_equal(excerpt_xyz, np.rollaxis(excerpt_zyx, 0, 2)))
+
+    def test_voxel_size_at_resolution_cvdb_channels(self):
+        data = array("bossdb://microns/minnie65_8x8x40/em", resolution=1)
+        self.assertEqual(data.voxel_size, (40, 16, 16))
