@@ -37,3 +37,10 @@ jobs:
     - name: Test unittests
       run: |
         python -m unittest discover .
+    - name: Send job result to Slack 
+      uses: slackapi/slack-github-action@v2.0.0
+      with:
+        webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+        webhook-type: incoming-webhook
+        payload: |
+          text: "Intern tests: *${{ job.status }}*"
