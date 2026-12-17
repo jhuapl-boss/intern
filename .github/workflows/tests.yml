@@ -43,4 +43,4 @@ jobs:
         webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
         webhook-type: incoming-webhook
         payload: |
-          text: "Intern tests: *${{ job.status }}*"
+          text: "Intern tests (python ${{ matrix.python-version }}): *${{ job.status }}*"
