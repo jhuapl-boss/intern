@@ -772,7 +772,7 @@ if HAS_CLOUDVOLUME:
         def get_voxel_size(
             self, channel: CloudVolumeResource, resolution: int = 0
         ) -> Tuple[float, float, float]:
-            return tuple(channel.cloudvolume.resolution)
+            return tuple(channel.cloudvolume.scales[resolution]["resolution"])
 
         def get_voxel_unit(self, channel: CloudVolumeResource) -> str:
             return "nanometers"
